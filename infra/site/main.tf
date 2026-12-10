@@ -131,6 +131,38 @@ data "aws_cloudfront_response_headers_policy" "security" {
   name = "Managed-SecurityHeadersPolicy"
 }
 
+# Sends www.<domain> to the apex with a 301, so the site has one address.
+resource "aws_cloudfront_function" "www_redirect" {
+  name    = "${var.project_name}-www-redirect"
+  runtime = "cloudfront-js-2.0"
+  comment = "301 www.${var.domain_name} to ${var.domain_name}"
+  publish = true
+
+  code = <<-EOT
+    function handler(event) {
+      var request = event.request;
+      var host = request.headers.host ? request.headers.host.value : "";
+
+      if (host === "${local.www_domain}") {
+        var qs = Object.keys(request.querystring).map(function (k) {
+          var v = request.querystring[k];
+          return v.value ? k + "=" + v.value : k;
+        }).join("&");
+
+        return {
+          statusCode: 301,
+          statusDescription: "Moved Permanently",
+          headers: {
+            location: { value: "https://${var.domain_name}" + request.uri + (qs ? "?" + qs : "") }
+          }
+        };
+      }
+
+      return request;
+    }
+  EOT
+}
+
 resource "aws_cloudfront_distribution" "site" {
   enabled             = true
   is_ipv6_enabled     = true
@@ -154,6 +186,26 @@ resource "aws_cloudfront_distribution" "site" {
     compress                   = true
     cache_policy_id            = data.aws_cloudfront_cache_policy.optimized.id
     response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security.id
+
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.www_redirect.arn
+    }
+  }
+
+  # S3 (behind OAC, without ListBucket) answers 403 for missing keys; show 404.html for both.
+  custom_error_response {
+    error_code            = 403
+    response_code         = 404
+    response_page_path    = "/404.html"
+    error_caching_min_ttl = 60
+  }
+
+  custom_error_response {
+    error_code            = 404
+    response_code         = 404
+    response_page_path    = "/404.html"
+    error_caching_min_ttl = 60
   }
 
   restrictions {
@@ -166,6 +218,12 @@ resource "aws_cloudfront_distribution" "site" {
     acm_certificate_arn      = aws_acm_certificate_validation.site.certificate_arn
     ssl_support_method       = "sni-only"
     minimum_protocol_version = "TLSv1.2_2021"
+  }
+
+  # The CloudFront flat-rate (Free) plan is subscribed in the console and
+  # attaches its own WAF web ACL. Don't let Terraform detach it.
+  lifecycle {
+    ignore_changes = [web_acl_id]
   }
 }
 
