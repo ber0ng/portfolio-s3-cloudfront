@@ -145,10 +145,13 @@ data "aws_iam_policy_document" "github_trust" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values = [
-        "repo:${var.github_repo}:ref:refs/heads/${var.github_branch}",
-        "repo:${var.github_repo}:pull_request",
-      ]
+      # Accept both the classic and the immutable (ID-based) subject formats.
+      values = flatten([
+        for prefix in compact(["repo:${var.github_repo}", var.github_sub_prefix]) : [
+          "${prefix}:ref:refs/heads/${var.github_branch}",
+          "${prefix}:pull_request",
+        ]
+      ])
     }
   }
 }

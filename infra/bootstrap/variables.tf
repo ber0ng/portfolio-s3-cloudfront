@@ -16,6 +16,16 @@ variable "github_repo" {
   default     = "ber0ng/portfolio-s3-cloudfront"
 }
 
+variable "github_sub_prefix" {
+  description = <<-EOT
+    The repo's OIDC subject prefix when GitHub immutable subjects are on (they include owner and repo IDs).
+    Find it with: gh api repos/OWNER/REPO/actions/oidc/customization/sub  (field sub_claim_prefix).
+    Leave empty if the repo uses the classic repo:OWNER/REPO format.
+  EOT
+  type        = string
+  default     = "repo:ber0ng@61674678/portfolio-s3-cloudfront@1491390119"
+}
+
 variable "github_branch" {
   description = "Branch whose workflows may assume the deploy role (pull requests are also allowed, for plans)."
   type        = string
