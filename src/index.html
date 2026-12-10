@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Veron Luceriano — DevOps portfolio</title>
+    <meta
+      name="claude:search"
+      content="A personal portfolio and CV website for an AWS and Azure DevOps engineer looking for contract work. Visitors read an about section, skills, a work history timeline, portfolio projects with their stacks, and contact links. Bright sky-blue hero with a drawn CI/CD pipeline illustration, similar to a developer resume site."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE: confident, practical engineer — clear, no fluff
+   IDEA: the page behaves like a deployment pipeline: commit → plan → apply → running in the cloud
+   PICTURE: a drawn pipeline flowing from a git commit into Azure and AWS cloud stacks
+   COLOUR+TYPE: sky #4fb3e8 field, ink #10223a, orange #ff7a1a accent; Outfit 600 titles, Inter body
+   LAYOUT: full-width sky band hero, then calm white sections: about, skills, experience, projects, contact */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #0b1726);
+        --ink: light-dark(#10223a, #e8f1fa);
+        --soft: light-dark(#4a5d75, #9fb4cb);
+        --sky: #4fb3e8;
+        --skyd: light-dark(#2f8fc6, #3a9fd8);
+        --org: #ff7a1a;
+        --line: light-dark(#dbe6f0, #1d3350);
+        --card: light-dark(#f4f9fd, #11223a);
+        --hero: light-dark(#4fb3e8, #0f2a45);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 Inter,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Outfit, system-ui, sans-serif;
+        font-weight: 600;
+        line-height: 1.08;
+        text-wrap: balance;
+        margin: 0;
+      }
+      h2 {
+        font-size: clamp(30px, 4vw, 42px);
+        margin-bottom: 12px;
+      }
+      h3 {
+        font-size: 20px;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+      .band {
+        padding: clamp(40px, 6vw, 88px) max(5vw, 16px);
+      }
+      .lede {
+        color: var(--soft);
+        max-width: 62ch;
+        margin: 0 0 32px;
+        font-size: 17px;
+      }
+      pre,
+      .scroll {
+        overflow-x: auto;
+      }
+      html {
+        scroll-padding-top: 72px;
+        scroll-behavior: smooth;
+      }
+      :focus-visible {
+        outline: 3px solid var(--org);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--hero);
+        color: #fff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .nav .wrap {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px max(5vw, 16px);
+        flex-wrap: wrap;
+      }
+      .brand {
+        font:
+          700 20px Outfit,
+          sans-serif;
+        text-decoration: none;
+        margin-right: auto;
+        color: #fff;
+      }
+      .nav .links {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .nav .links a {
+        text-decoration: none;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 15px;
+        color: #fff;
+      }
+      .nav .links a:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+      @media (max-width: 600px) {
+        .nav .links {
+          width: 100%;
+          overflow-x: auto;
+          flex-wrap: nowrap;
+        }
+        .nav .links a {
+          flex: none;
+        }
+      }
+    </style>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="brand" href="#top">Veron Luceriano</a>
+        <div class="links">
+          <a href="#about">About</a><a href="#skills">Skills</a
+          ><a href="#experience">Experience</a><a href="#projects">Projects</a
+          ><a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <style>
+      .hero {
+        background: var(--hero);
+        color: #fff;
+        padding-top: clamp(32px, 5vw, 72px);
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(40px, 5.4vw, 60px);
+        color: #fff;
+      }
+      .hero .role {
+        font:
+          600 clamp(19px, 2vw, 23px) Outfit,
+          sans-serif;
+        margin: 14px 0 10px;
+        color: #10223a;
+      }
+      :root[data-theme="dark"] .hero .role {
+        color: #ffb27a;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .hero .role {
+          color: #ffb27a;
+        }
+      }
+      .hero p.sub {
+        font-size: 17px;
+        max-width: 46ch;
+        margin: 0 0 26px;
+        color: rgba(255, 255, 255, 0.94);
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        font-size: 15px;
+        margin-bottom: 26px;
+        color: rgba(255, 255, 255, 0.92);
+      }
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 0 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 2px solid #fff;
+      }
+      .btn.pri {
+        background: var(--org);
+        border-color: var(--org);
+        color: #10223a;
+      }
+      .btn.sec {
+        color: #fff;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .pic {
+        position: relative;
+        aspect-ratio: 16/11;
+      }
+      .pic svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .flow {
+        stroke-dasharray: 6 8;
+        animation: flow 1.4s linear infinite;
+      }
+      @keyframes flow {
+        to {
+          stroke-dashoffset: -28;
+        }
+      }
+      @media (max-width: 800px) {
+        .hero .wrap {
+          grid-template-columns: 1fr;
+        }
+        .pic {
+          max-width: 560px;
+        }
+      }
+    </style>
+    <header class="band hero" id="top">
+      <div class="wrap">
+        <div>
+          <h1>Hi, I'm Veron.</h1>
+          <div class="role">
+            AWS &amp; Azure DevOps Engineer · available for contract work
+          </div>
+          <p class="sub">
+            I design cloud infrastructure as code, automate it with CI/CD, and
+            keep it running in production. AWS Solutions Architect Professional,
+            with years of hands-on work across AWS and Azure for MSP clients and
+            enterprise teams.
+          </p>
+          <div class="meta">
+            <span>Manila, Philippines (GMT+8)</span><span>Remote</span
+            ><span>Contract and freelance</span>
+          </div>
+          <div class="btns">
+            <a class="btn pri" href="#contact">Hire me</a
+            ><a class="btn sec" href="#experience">View my CV</a>
+          </div>
+        </div>
+        <div
+          class="pic"
+          aria-label="Illustration of a deployment pipeline from a git commit to Azure and AWS"
+        >
+          <svg viewBox="0 0 560 385" role="img">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".98" />
+                <stop offset="1" stop-color="#e3f2fb" />
+              </linearGradient>
+              <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+                <feDropShadow
+                  dx="0"
+                  dy="8"
+                  stdDeviation="8"
+                  flood-color="#0b2a46"
+                  flood-opacity=".28"
+                />
+              </filter>
+              <g id="stage">
+                <rect
+                  width="112"
+                  height="66"
+                  rx="14"
+                  fill="url(#g1)"
+                  filter="url(#sh)"
+                />
+                <rect width="112" height="6" rx="3" y="0" fill="#fff" />
+              </g>
+            </defs>
+            <!-- clouds -->
+            <ellipse
+              cx="455"
+              cy="300"
+              rx="100"
+              ry="58"
+              fill="#10223a"
+              opacity=".16"
+            />
+            <g filter="url(#sh)">
+              <path
+                d="M372 300a42 42 0 0 1 30-62 54 54 0 0 1 100 8 36 36 0 0 1 14 70H392a28 28 0 0 1-20-16z"
+                fill="#fff"
+              />
+            </g>
+            <path d="M380 312h130" stroke="#cfe6f5" stroke-width="3" />
+            <!-- stacks in cloud -->
+            <g transform="translate(400 262)">
+              <rect width="44" height="12" rx="3" fill="#0078d4" />
+              <rect y="16" width="44" height="12" rx="3" fill="#2d8fe0" />
+              <rect y="32" width="44" height="12" rx="3" fill="#5aa9ea" />
+            </g>
+            <g transform="translate(456 262)">
+              <rect width="44" height="12" rx="3" fill="#ff7a1a" />
+              <rect y="16" width="44" height="12" rx="3" fill="#ff9447" />
+              <rect y="32" width="44" height="12" rx="3" fill="#ffb27a" />
+            </g>
+            <text
+              x="422"
+              y="334"
+              text-anchor="middle"
+              font-family="Inter"
+              font-size="13"
+              font-weight="600"
+              fill="#10223a"
+            >
+              Azure
+            </text>
+            <text
+              x="478"
+              y="334"
+              text-anchor="middle"
+              font-family="Inter"
+              font-size="13"
+              font-weight="600"
+              fill="#10223a"
+            >
+              AWS
+            </text>
+            <!-- connectors -->
+            <path
+              d="M126 88H196M308 88H378M434 121V200M140 230H210M322 230H352"
+              fill="none"
+              stroke="#10223a"
+              stroke-width="4"
+              stroke-linecap="round"
+              opacity=".25"
+            />
+            <path
+              class="flow"
+              d="M126 88H196M308 88H378M434 121V200"
+              fill="none"
+              stroke="#ff7a1a"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <!-- stages row 1 -->
+            <g transform="translate(14 55)">
+              <use href="#stage" />
+              <circle
+                cx="26"
+                cy="33"
+                r="9"
+                fill="none"
+                stroke="#10223a"
+                stroke-width="3"
+              />
+              <path d="M26 14v10M26 42v10" stroke="#10223a" stroke-width="3" />
+              <text
+                x="44"
+                y="38"
+                font-family="Outfit"
+                font-size="16"
+                font-weight="600"
+                fill="#10223a"
+              >
+                commit
+              </text>
+            </g>
+            <g transform="translate(196 55)">
+              <use href="#stage" />
+              <path
+                d="M18 22h40M18 33h28M18 44h34"
+                stroke="#2f8fc6"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <text
+                x="66"
+                y="38"
+                font-family="Outfit"
+                font-size="16"
+                font-weight="600"
+                fill="#10223a"
+              >
+                plan
+              </text>
+            </g>
+            <g transform="translate(378 55)">
+              <use href="#stage" />
+              <path
+                d="M20 34l10 10 20-22"
+                fill="none"
+                stroke="#1f9d55"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <text
+                x="60"
+                y="38"
+                font-family="Outfit"
+                font-size="16"
+                font-weight="600"
+                fill="#10223a"
+              >
+                apply
+              </text>
+            </g>
+            <!-- lower side: tools -->
+            <g transform="translate(28 197)">
+              <use href="#stage" />
+              <text
+                x="56"
+                y="30"
+                text-anchor="middle"
+                font-family="Outfit"
+                font-size="15"
+                font-weight="600"
+                fill="#10223a"
+              >
+                Terraform
+              </text>
+              <text
+                x="56"
+                y="48"
+                text-anchor="middle"
+                font-family="Inter"
+                font-size="12"
+                fill="#4a5d75"
+              >
+                Bicep · CDK
+              </text>
+            </g>
+            <g transform="translate(210 197)">
+              <use href="#stage" />
+              <text
+                x="56"
+                y="30"
+                text-anchor="middle"
+                font-family="Outfit"
+                font-size="15"
+                font-weight="600"
+                fill="#10223a"
+              >
+                GitHub
+              </text>
+              <text
+                x="56"
+                y="48"
+                text-anchor="middle"
+                font-family="Inter"
+                font-size="12"
+                fill="#4a5d75"
+              >
+                Actions · OIDC
+              </text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <style>
+      .about .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: clamp(24px, 5vw, 72px);
+      }
+      .about p {
+        margin: 0 0 16px;
+        max-width: 64ch;
+      }
+      .facts {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+      .fact {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 20px;
+      }
+      .fact b {
+        display: block;
+        font:
+          600 30px Outfit,
+          sans-serif;
+        color: var(--skyd);
+      }
+      .fact span {
+        color: var(--soft);
+        font-size: 15px;
+      }
+      @media (max-width: 800px) {
+        .about .wrap {
+          grid-template-columns: 1fr;
+        }
+        .facts {
+          grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        }
+      }
+    </style>
+    <section class="band about" id="about">
+      <div class="wrap">
+        <div>
+          <h2>About me</h2>
+          <p>
+            I'm a DevOps engineer who turns cloud environments into code that a
+            team can review, plan and roll back, then wires it into pipelines so
+            deployments stop being manual.
+          </p>
+          <p>
+            I started as a software developer in C# and Node.js, moved into
+            serverless AWS and solution architecture at Yondu and Accenture, and
+            then into full-time DevOps. As an independent contractor for an MSP,
+            I looked after 20–30 client Azure subscriptions and AWS workloads:
+            building infrastructure with CDK, Bicep, Terraform and Pulumi,
+            running GitHub Actions pipelines, setting up central monitoring, and
+            leading incident response and RCAs.
+          </p>
+          <p>
+            I'm open to contract work: infrastructure as code builds, CI/CD
+            setup, container platforms on Azure or AWS, monitoring, and moving
+            portal-built environments into code.
+          </p>
+        </div>
+        <div class="facts">
+          <div class="fact">
+            <b>Since 2018</b><span>Building software and cloud systems</span>
+          </div>
+          <div class="fact">
+            <b>20–30</b
+            ><span>Client Azure subscriptions managed for an MSP</span>
+          </div>
+          <div class="fact">
+            <b>5 certs</b
+            ><span>Including AWS Solutions Architect Professional</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .skills {
+        background: var(--card);
+        border-block: 1px solid var(--line);
+      }
+      .sgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 18px;
+      }
+      .sk {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .sk h3 {
+        margin-bottom: 12px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .tags li {
+        font-size: 14px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        white-space: nowrap;
+      }
+    </style>
+    <section class="band skills" id="skills">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <p class="lede">
+          The tools I use day to day, grouped by what they're for.
+        </p>
+        <div class="sgrid" id="sgrid"></div>
+      </div>
+    </section>
+
+    <style>
+      .tl {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-left: 3px solid var(--sky);
+        display: grid;
+        gap: 30px;
+      }
+      .job {
+        position: relative;
+        padding-left: 28px;
+      }
+      .job::before {
+        content: "";
+        position: absolute;
+        left: -10px;
+        top: 6px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 4px solid var(--sky);
+      }
+      .job.now::before {
+        border-color: var(--org);
+        background: var(--org);
+      }
+      .job .when {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--skyd);
+        white-space: nowrap;
+      }
+      .job h3 {
+        margin: 4px 0 2px;
+        font-size: 22px;
+      }
+      .job .co {
+        color: var(--soft);
+        margin-bottom: 10px;
+      }
+      .job ul {
+        margin: 0;
+        padding-left: 20px;
+        max-width: 72ch;
+      }
+      .job li {
+        margin-bottom: 6px;
+      }
+    </style>
+    <section class="band" id="experience">
+      <div class="wrap">
+        <h2>Experience</h2>
+        <p class="lede">My CV in brief, most recent first.</p>
+        <ol class="tl" id="tl"></ol>
+      </div>
+    </section>
+
+    <style>
+      .projects {
+        background: var(--card);
+        border-block: 1px solid var(--line);
+      }
+      .pgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+        gap: 20px;
+      }
+      .pj {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .pj .top {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .badge {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+        background: light-dark(#e3f2fb, #173552);
+        color: var(--skyd);
+      }
+      .badge.wip {
+        background: light-dark(#fff0e4, #3a2512);
+        color: light-dark(#b9530a, #ffb27a);
+      }
+      .pj p {
+        margin: 0;
+        color: var(--soft);
+        font-size: 15px;
+      }
+      .pj .repo {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--skyd);
+        overflow-wrap: anywhere;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .filters button {
+        font: inherit;
+        font-size: 15px;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .filters button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+    </style>
+    <section class="band projects" id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <p class="lede">
+          Hands-on builds where I take an app from local Docker to a real cloud
+          platform, with infrastructure as code, pipelines and monitoring.
+        </p>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button data-f="all" aria-pressed="true">All</button
+          ><button data-f="Azure" aria-pressed="false">Azure</button
+          ><button data-f="AWS" aria-pressed="false">AWS</button
+          ><button data-f="Kubernetes" aria-pressed="false">Kubernetes</button>
+        </div>
+        <div class="pgrid" id="pgrid"></div>
+      </div>
+    </section>
+
+    <style>
+      .certs .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .cert {
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--org);
+        border-radius: 14px;
+        padding: 20px;
+        color: var(--soft);
+      }
+      .cert.edu {
+        border-left-color: var(--sky);
+      }
+      .cert b {
+        display: block;
+        color: var(--ink);
+        font-family: Outfit, sans-serif;
+        font-size: 18px;
+        margin-bottom: 4px;
+      }
+      .note {
+        font-size: 13px;
+        color: var(--soft);
+        margin-top: 14px;
+      }
+    </style>
+    <section class="band certs" id="certs">
+      <div class="wrap">
+        <h2>Certifications &amp; education</h2>
+        <div class="row">
+          <div class="cert">
+            <b>AWS Solutions Architect – Professional</b>Amazon Web Services
+          </div>
+          <div class="cert">
+            <b>AWS Solutions Architect – Associate</b>Amazon Web Services
+          </div>
+          <div class="cert">
+            <b>AWS Developer – Associate</b>Amazon Web Services
+          </div>
+          <div class="cert">
+            <b>AWS SysOps Administrator – Associate</b>Amazon Web Services
+          </div>
+          <div class="cert"><b>Microsoft Azure Fundamentals</b>Microsoft</div>
+          <div class="cert edu">
+            <b>BS Information Technology</b>University of the East · 2018
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .contact {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .contact .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px;
+        align-items: center;
+      }
+      .contact h2 {
+        color: var(--bg);
+      }
+      .contact p {
+        margin: 0;
+        max-width: 46ch;
+        opacity: 0.85;
+      }
+      .clist {
+        display: grid;
+        gap: 12px;
+      }
+      .ci {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 16px 18px;
+        border-radius: 12px;
+        background: light-dark(#1b3352, #dbe9f6);
+        color: var(--bg);
+        text-decoration: none;
+      }
+      .ci span:first-child {
+        font-weight: 600;
+      }
+      .ci span:last-child {
+        opacity: 0.85;
+        overflow-wrap: anywhere;
+      }
+      .copy {
+        font: inherit;
+        font-size: 14px;
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: 0;
+        background: var(--org);
+        color: #10223a;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      footer {
+        padding: 22px max(5vw, 16px);
+        font-size: 14px;
+        color: var(--soft);
+        text-align: center;
+      }
+      @media (max-width: 800px) {
+        .contact .wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <section class="band contact" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Let's work together</h2>
+          <p>
+            Need infrastructure as code, a CI/CD pipeline, a container platform
+            or better monitoring on AWS or Azure? I take on remote contracts and
+            can work across time zones. Email is the quickest way to reach me.
+          </p>
+        </div>
+        <div class="clist">
+          <div class="ci">
+            <span>Email</span><span id="em">veron.luceriano@gmail.com</span
+            ><button class="copy" id="cp">Copy</button>
+          </div>
+          <a class="ci" href="https://github.com/ber0ng"
+            ><span>GitHub</span><span>github.com/ber0ng</span></a
+          >
+          <a class="ci" href="https://www.linkedin.com/"
+            ><span>LinkedIn</span><span>Add your profile link</span></a
+          >
+        </div>
+      </div>
+    </section>
+    <footer>
+      © 2026 Veronica Luceriano · Built as code, deployed by pipeline.
+    </footer>
+
+    <script>
+      {
+        const skills = [
+          [
+            "AWS",
+            [
+              "Organizations",
+              "IAM Identity Center",
+              "ECS Fargate",
+              "ECR",
+              "EKS",
+              "Lambda",
+              "API Gateway",
+              "RDS",
+              "DynamoDB",
+              "OpenSearch",
+              "SES",
+              "EC2",
+              "Systems Manager",
+              "Secrets Manager",
+              "S3",
+            ],
+          ],
+          [
+            "Azure",
+            [
+              "Container Apps",
+              "ACR",
+              "AKS",
+              "App Service",
+              "Azure SQL",
+              "API Management",
+              "Function Apps",
+              "Logic Apps",
+              "Key Vault",
+              "Lighthouse",
+              "Entra ID & GDAP",
+            ],
+          ],
+          [
+            "Infrastructure as code & CI/CD",
+            [
+              "Terraform",
+              "Bicep",
+              "AWS CDK",
+              "Pulumi",
+              "CloudFormation",
+              "Serverless Framework",
+              "Ansible",
+              "GitHub Actions",
+              "Docker",
+            ],
+          ],
+          [
+            "Monitoring",
+            [
+              "Azure Managed Grafana",
+              "Azure Monitor",
+              "Log Analytics",
+              "Application Insights",
+              "CloudWatch",
+              "OpenSearch",
+              "OpenTelemetry",
+              "X-Ray",
+              "Power BI",
+            ],
+          ],
+          [
+            "Networking & security",
+            [
+              "AWS VPC",
+              "Azure VNet",
+              "NSGs",
+              "Cloudflare DNS, WAF & CDN",
+              "IAM & RBAC",
+            ],
+          ],
+          [
+            "Programming & data",
+            [
+              "TypeScript / Node.js",
+              "React",
+              "C#",
+              "Laravel API",
+              "PowerShell",
+              "Bash",
+              "MySQL",
+              "PostgreSQL",
+              "MongoDB",
+            ],
+          ],
+        ];
+        document.getElementById("sgrid").innerHTML = skills
+          .map(
+            ([h, t]) =>
+              `<div class="sk"><h3>${h}</h3><ul class="tags">${t.map((x) => `<li>${x}</li>`).join("")}</ul></div>`,
+          )
+          .join("");
+
+        const jobs = [
+          {
+            when: "Apr 2025 – Aug 2026",
+            title: "AWS & Azure DevOps Engineer",
+            co: "Soda · independent contractor",
+            pts: [
+              "Built multi-cloud infrastructure with AWS CDK (TypeScript), Bicep, Terraform and Pulumi to fit each client's needs",
+              "Managed 20–30 client Azure subscriptions and AWS workloads as part of an MSP team, including production incident response, RCA and remediation",
+              "Wrote GitHub Actions workflows to provision and deploy across dev, staging and production",
+              "Ran .NET Umbraco CMS apps on ECS Fargate with ECR and on Azure Container Apps with ACR",
+              "Rolled out central monitoring with Azure Managed Grafana across client subscriptions using Azure Lighthouse, plus CloudWatch, Log Analytics and OpenSearch logging",
+              "Secured VPC and VNet networks, IAM and RBAC, and secrets in Key Vault and Secrets Manager",
+              "Set up Cloudflare DNS, WAF and CDN, and Entra ID SSO with GDAP cross-tenant access",
+            ],
+          },
+          {
+            when: "May 2024 – Apr 2025",
+            title: "Azure DevOps Engineer",
+            co: "Fitbox · independent contractor",
+            pts: [
+              "Designed and maintained Azure infrastructure with Bicep",
+              "Built GitHub Actions workflows to deploy across environments",
+              "Monitored apps with Azure Monitor and Application Insights",
+              "Ran a proof of concept for moving a legacy system to Docker",
+              "Automated operations with PowerShell and applied NSG, VNet, endpoint and RBAC best practices",
+              "Built TypeScript features and managed the Power BI integration and datasets",
+            ],
+          },
+          {
+            when: "May 2022 – May 2024",
+            title: "Cloud Engineer",
+            co: "Accenture Inc.",
+            pts: [
+              "Built Amazon Connect and Amazon Lex contact-centre features with Lambda, API Gateway and the Serverless Framework in Node.js and TypeScript",
+              "As technical architect, designed integration and security architectures, wrote blueprint and architecture documents, and worked with vendors and third-party teams",
+              "Found and fixed production issues quickly through log analysis to keep downtime low",
+            ],
+          },
+          {
+            when: "Jan 2020 – Apr 2022",
+            title: "Junior Software Engineer · Solutions Architect Associate",
+            co: "Yondu Inc.",
+            pts: [
+              "Built and deployed serverless applications on AWS",
+              "Designed infrastructure for new projects and built proofs of concept for new features",
+              "Presented technical solutions to stakeholders in plain language",
+            ],
+          },
+          {
+            when: "Nov 2018 – Oct 2019",
+            title: "Junior Software Engineer · C# Developer",
+            co: "Hilsoft Inc.",
+            pts: [
+              "Wrote and unit-tested C# applications in an Agile team",
+              "Supported clients remotely and on site",
+            ],
+          },
+        ];
+        document.getElementById("tl").innerHTML = jobs
+          .map(
+            (j) =>
+              `<li class="job${j.now ? " now" : ""}"><div class="when">${j.when}</div><h3>${j.title}</h3><div class="co">${j.co}</div><ul>${j.pts.map((p) => `<li>${p}</li>`).join("")}</ul></li>`,
+          )
+          .join("");
+
+        const projects = [
+          {
+            n: "PulseCheck",
+            cl: ["Azure", "Kubernetes"],
+            st: "Active",
+            d: "Uptime and SLO monitoring app on AKS, deployed with GitOps and watched with Azure Managed Grafana and managed Prometheus. Infra in Terraform, run from GitHub Actions.",
+            t: ["AKS", "Terraform", "GitOps", "Grafana", "Prometheus"],
+            repo: "aks-gitops-slo-platform",
+          },
+          {
+            n: "fxwatch",
+            cl: ["AWS", "Kubernetes"],
+            st: "Built",
+            d: "Forex-rates API and worker on AWS EKS in Sydney, with RDS Postgres, in-cluster Redis caching, Helm and a CI/CD pipeline.",
+            t: ["EKS", "Node.js", "TypeScript", "RDS", "Helm"],
+            repo: "eks-gitops-fx-platform",
+          },
+          {
+            n: "Receipt scanner",
+            cl: ["Azure"],
+            st: "Active",
+            d: "Receipt and invoice scanner on Azure Container Apps. Starts in Docker Compose locally, then dev, staging and prod in Terraform, with a plan on every pull request.",
+            t: ["Container Apps", "Terraform", "Docker", "GitHub Actions"],
+            repo: "aca-receipt-scanner",
+          },
+          {
+            n: "Azure automation scripts",
+            cl: ["Azure"],
+            st: "Active",
+            d: "An ops toolkit of practical PowerShell and Bash scripts for running Azure environments day to day.",
+            t: ["PowerShell", "Bash", "Azure CLI"],
+            repo: "ber0ng/azure-automation-scripts",
+            url: "https://github.com/ber0ng/azure-automation-scripts",
+          },
+          {
+            n: "Uptime checker",
+            cl: ["Azure", "AWS"],
+            st: "Built",
+            d: "A status checker in the style of UptimeRobot, run in Docker Compose and configured on cloud VMs with Ansible, with Azure and AWS versions.",
+            t: ["Ansible", "Docker Compose", "VMs"],
+          },
+          {
+            n: "Bicep deployment stacks demo",
+            cl: ["Azure"],
+            st: "Built",
+            d: "A small Bicep project showing Azure deployment stacks driven by GitHub Actions.",
+            t: ["Bicep", "Deployment Stacks", "GitHub Actions"],
+            repo: "bicep-stacks-demo",
+          },
+          {
+            n: "Ops Floor",
+            cl: ["Azure"],
+            st: "In progress",
+            d: "A visual office of AI agents that help run Azure infrastructure operations.",
+            t: ["AI agents", "Azure"],
+          },
+          {
+            n: "Gold desk agent",
+            cl: [],
+            st: "In progress",
+            d: "An agentic AI assistant for gold (XAU/USD) analysis across the London and New York sessions, spotting order blocks, fair value gaps and liquidity.",
+            t: ["Agentic AI", "Forex"],
+          },
+        ];
+        const pg = document.getElementById("pgrid");
+        const render = (f) => {
+          pg.innerHTML = projects
+            .filter((p) => f === "all" || p.cl.includes(f))
+            .map(
+              (p) =>
+                `<article class="pj"><div class="top"><h3>${p.n}</h3><span class="badge${p.st === "In progress" ? " wip" : ""}">${p.st}</span></div><p>${p.d}</p><ul class="tags">${p.t.map((x) => `<li>${x}</li>`).join("")}</ul>${p.repo ? (p.url ? `<a class="repo" href="${p.url}">${p.repo} →</a>` : `<span class="repo">${p.repo}</span>`) : ""}</article>`,
+            )
+            .join("");
+        };
+        render("all");
+        document.querySelectorAll(".filters button").forEach((b) =>
+          b.addEventListener("click", () => {
+            document
+              .querySelectorAll(".filters button")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+            render(b.dataset.f);
+          }),
+        );
+
+        const cp = document.getElementById("cp");
+        cp.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(
+              document.getElementById("em").textContent,
+            );
+            cp.textContent = "Copied";
+          } catch (e) {
+            cp.textContent = "Select to copy";
+          }
+          setTimeout(() => (cp.textContent = "Copy"), 1800);
+        });
+      }
+    </script>
+  </body>
+</html>
