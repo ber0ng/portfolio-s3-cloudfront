@@ -231,6 +231,17 @@ resource "aws_cloudfront_distribution" "site" {
 # Cloudflare DNS -> CloudFront (DNS only / grey cloud)
 # ---------------------------------------------------------------------------
 
+resource "cloudflare_dns_record" "google_verification" {
+  count = var.google_site_verification == "" ? 0 : 1
+
+  zone_id = data.cloudflare_zone.site.zone_id
+  name    = var.domain_name
+  type    = "TXT"
+  content = "\"${var.google_site_verification}\""
+  ttl     = 1
+  comment = "Google Search Console verification"
+}
+
 resource "cloudflare_dns_record" "site" {
   for_each = toset(local.aliases)
 
