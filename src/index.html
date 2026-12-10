@@ -5,9 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Veron Luceriano — DevOps portfolio</title>
     <meta
-      name="claude:search"
-      content="A personal portfolio and CV website for an AWS and Azure DevOps engineer looking for contract work. Visitors read an about section, skills, a work history timeline, portfolio projects with their stacks, and contact links. Bright sky-blue hero with a drawn CI/CD pipeline illustration, similar to a developer resume site."
+      name="description"
+      content="Veron Luceriano, AWS and Azure DevOps engineer available for remote contract work: infrastructure as code, CI/CD pipelines, container platforms and monitoring."
     />
+    <link rel="canonical" href="https://veronluceriano.dev/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#4fb3e8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://veronluceriano.dev/" />
+    <meta property="og:title" content="Veron Luceriano — AWS & Azure DevOps Engineer" />
+    <meta
+      property="og:description"
+      content="Infrastructure as code, CI/CD and cloud operations on AWS and Azure. Available for remote contract work."
+    />
+    <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -281,8 +292,8 @@
           </div>
           <p class="sub">
             I design cloud infrastructure as code, automate it with CI/CD, and
-            keep it running in production. AWS Solutions Architect Professional,
-            with years of hands-on work across AWS and Azure for MSP clients and
+            keep it running in production. AWS DevOps Engineer and Solutions
+            Architect Professional, with years of hands-on work across AWS and Azure for MSP clients and
             enterprise teams.
           </p>
           <div class="meta">
@@ -581,8 +592,8 @@
             ><span>Client Azure subscriptions managed for an MSP</span>
           </div>
           <div class="fact">
-            <b>5 certs</b
-            ><span>Including AWS Solutions Architect Professional</span>
+            <b>6 certs</b
+            ><span>Including AWS DevOps Engineer and Solutions Architect Professional</span>
           </div>
         </div>
       </div>
@@ -816,6 +827,9 @@
         <h2>Certifications &amp; education</h2>
         <div class="row">
           <div class="cert">
+            <b>AWS DevOps Engineer – Professional</b>Amazon Web Services
+          </div>
+          <div class="cert">
             <b>AWS Solutions Architect – Professional</b>Amazon Web Services
           </div>
           <div class="cert">
@@ -920,7 +934,10 @@
             ><span>GitHub</span><span>github.com/ber0ng</span></a
           >
           <a class="ci" href="https://www.linkedin.com/"
-            ><span>LinkedIn</span><span>Add your profile link</span></a
+            ><span>LinkedIn</span
+            ><span
+              >https://www.linkedin.com/in/veronica-luceriano-b421ba1a4/</span
+            ></a
           >
         </div>
       </div>
@@ -1095,12 +1112,22 @@
 
         const projects = [
           {
+            n: "This website",
+            cl: ["AWS"],
+            st: "Live",
+            d: "The site you're reading: a private S3 bucket behind CloudFront, with an ACM certificate and Cloudflare DNS, all in Terraform. GitHub Actions plans every pull request and deploys on merge, signing in to AWS with OIDC instead of stored keys.",
+            t: ["S3", "CloudFront", "Terraform", "Cloudflare", "GitHub Actions", "OIDC"],
+            repo: "ber0ng/portfolio-s3-cloudfront",
+            url: "https://github.com/ber0ng/portfolio-s3-cloudfront",
+          },
+          {
             n: "PulseCheck",
             cl: ["Azure", "Kubernetes"],
-            st: "Active",
+            st: "Built",
             d: "Uptime and SLO monitoring app on AKS, deployed with GitOps and watched with Azure Managed Grafana and managed Prometheus. Infra in Terraform, run from GitHub Actions.",
             t: ["AKS", "Terraform", "GitOps", "Grafana", "Prometheus"],
-            repo: "aks-gitops-slo-platform",
+            repo: "ber0ng/aks-gitops-slo-platform",
+            url: "https://github.com/ber0ng/aks-gitops-slo-platform",
           },
           {
             n: "fxwatch",
@@ -1108,20 +1135,22 @@
             st: "Built",
             d: "Forex-rates API and worker on AWS EKS in Sydney, with RDS Postgres, in-cluster Redis caching, Helm and a CI/CD pipeline.",
             t: ["EKS", "Node.js", "TypeScript", "RDS", "Helm"],
-            repo: "eks-gitops-fx-platform",
+            repo: "ber0ng/eks-gitops-fx-platform",
+            url: "https://github.com/ber0ng/eks-gitops-fx-platform",
           },
           {
             n: "Receipt scanner",
             cl: ["Azure"],
-            st: "Active",
+            st: "Built",
             d: "Receipt and invoice scanner on Azure Container Apps. Starts in Docker Compose locally, then dev, staging and prod in Terraform, with a plan on every pull request.",
             t: ["Container Apps", "Terraform", "Docker", "GitHub Actions"],
-            repo: "aca-receipt-scanner",
+            repo: "ber0ng/azure-container-app-receipt-scanner",
+            url: "https://github.com/ber0ng/azure-container-app-receipt-scanner",
           },
           {
             n: "Azure automation scripts",
             cl: ["Azure"],
-            st: "Active",
+            st: "Built",
             d: "An ops toolkit of practical PowerShell and Bash scripts for running Azure environments day to day.",
             t: ["PowerShell", "Bash", "Azure CLI"],
             repo: "ber0ng/azure-automation-scripts",
@@ -1133,6 +1162,8 @@
             st: "Built",
             d: "A status checker in the style of UptimeRobot, run in Docker Compose and configured on cloud VMs with Ansible, with Azure and AWS versions.",
             t: ["Ansible", "Docker Compose", "VMs"],
+            repo: "ber0ng/ansible-compose-uptime-monitor",
+            url: "https://github.com/ber0ng/ansible-compose-uptime-monitor",
           },
           {
             n: "Bicep deployment stacks demo",
@@ -1140,7 +1171,8 @@
             st: "Built",
             d: "A small Bicep project showing Azure deployment stacks driven by GitHub Actions.",
             t: ["Bicep", "Deployment Stacks", "GitHub Actions"],
-            repo: "bicep-stacks-demo",
+            repo: "ber0ng/azure-bicep-deployment-stacks",
+            url: "https://github.com/ber0ng/azure-bicep-deployment-stacks",
           },
           {
             n: "Ops Floor",
@@ -1148,6 +1180,8 @@
             st: "In progress",
             d: "A visual office of AI agents that help run Azure infrastructure operations.",
             t: ["AI agents", "Azure"],
+            repo: "ber0ng/agent-ops-floor",
+            url: "https://github.com/ber0ng/agent-ops-floor",
           },
           {
             n: "Gold desk agent",
