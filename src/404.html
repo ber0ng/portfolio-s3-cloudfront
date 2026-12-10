@@ -9,9 +9,14 @@
     <style>
       :root {
         color-scheme: light dark;
-        --bg: light-dark(#1b6aa5, #0f2a45);
+        --bg: #1b6aa5;
         --ink: #fff;
         --org: #ff7a1a;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f2a45;
+        }
       }
       body {
         margin: 0;

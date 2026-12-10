@@ -69,24 +69,68 @@
    PICTURE: a drawn pipeline flowing from a git commit into Azure and AWS cloud stacks
    COLOUR+TYPE: deep blue #1b6aa5 hero, sky #4fb3e8 accent, ink #10223a, orange #ff7a1a; Outfit 600 titles, Inter body
    LAYOUT: full-width blue band hero, then calm off-white sections: about, skills, experience, projects, contact */
+      /* Theme colours. Plain custom properties (no light-dark()) so older
+         mobile browsers get the light theme instead of a blank page. */
       :root {
-        color-scheme: light dark;
-        --bg: light-dark(#f7fafc, #0b1726);
-        --ink: light-dark(#10223a, #e8f1fa);
-        --soft: light-dark(#4a5d75, #9fb4cb);
-        --sky: #4fb3e8;
-        --skyd: light-dark(#1b6aa5, #3a9fd8);
-        --org: #ff7a1a;
-        --line: light-dark(#dbe6f0, #1d3350);
-        --card: light-dark(#eaf2f9, #11223a);
-        /* Deep blue keeps white hero text at 5.75:1 (WCAG AA); sky stays as an accent */
-        --hero: light-dark(#1b6aa5, #0f2a45);
-      }
-      :root[data-theme="light"] {
         color-scheme: light;
+        --sky: #4fb3e8;
+        --org: #ff7a1a;
+        --bg: #f7fafc;
+        --ink: #10223a;
+        --soft: #4a5d75;
+        --skyd: #1b6aa5;
+        --line: #dbe6f0;
+        --card: #eaf2f9;
+        /* Deep blue keeps white hero text at 5.75:1 (WCAG AA); sky stays as an accent */
+        --hero: #1b6aa5;
+        --role: #ffc9a0;
+        --avail-bg: rgba(255, 255, 255, 0.6);
+        --avail-bd: rgba(255, 255, 255, 0.8);
+        --avail-ink: #10223a;
+        --badge-bg: #e3f2fb;
+        --wip-bg: #fff0e4;
+        --wip-ink: #b9530a;
+        --ci-bg: #1b3352;
+      }
+      /* Dark theme: when the device asks for it (unless the visitor picked light),
+         or when the visitor picked dark. The two blocks must stay identical. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #0b1726;
+          --ink: #e8f1fa;
+          --soft: #9fb4cb;
+          --skyd: #3a9fd8;
+          --line: #1d3350;
+          --card: #11223a;
+          --hero: #0f2a45;
+          --role: #ffb27a;
+          --avail-bg: rgba(255, 255, 255, 0.1);
+          --avail-bd: rgba(255, 255, 255, 0.22);
+          --avail-ink: #fff;
+          --badge-bg: #173552;
+          --wip-bg: #3a2512;
+          --wip-ink: #ffb27a;
+          --ci-bg: #dbe9f6;
+        }
       }
       :root[data-theme="dark"] {
         color-scheme: dark;
+        --bg: #0b1726;
+        --ink: #e8f1fa;
+        --soft: #9fb4cb;
+        --skyd: #3a9fd8;
+        --line: #1d3350;
+        --card: #11223a;
+        --hero: #0f2a45;
+        --role: #ffb27a;
+        --avail-bg: rgba(255, 255, 255, 0.1);
+        --avail-bd: rgba(255, 255, 255, 0.22);
+        --avail-ink: #fff;
+        --badge-bg: #173552;
+        --wip-bg: #3a2512;
+        --wip-ink: #ffb27a;
+        --ci-bg: #dbe9f6;
       }
       * {
         box-sizing: border-box;
@@ -139,7 +183,9 @@
         overflow-x: auto;
       }
       html {
-        scroll-padding-top: 72px;
+        /* Room for the sticky nav when jumping to a section. --nav-h is set
+           from the real nav height by script; the fallbacks cover no-JS. */
+        scroll-padding-top: calc(var(--nav-h, 72px) + 16px);
         scroll-behavior: smooth;
       }
       :focus-visible {
@@ -232,14 +278,24 @@
         background: rgba(255, 255, 255, 0.16);
       }
       @media (max-width: 600px) {
+        html {
+          --nav-h: 120px;
+        }
         .nav .links {
           order: 3;
           width: 100%;
           overflow-x: auto;
           flex-wrap: nowrap;
+          justify-content: space-between;
+          scrollbar-width: none;
+        }
+        .nav .links::-webkit-scrollbar {
+          display: none;
         }
         .nav .links a {
           flex: none;
+          padding: 10px 8px;
+          font-size: 14px;
         }
       }
     </style>
@@ -288,11 +344,11 @@
         margin-bottom: 18px;
         padding: 6px 14px 6px 12px;
         border-radius: 999px;
-        background: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1));
-        border: 1px solid light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.22));
+        background: var(--avail-bg);
+        border: 1px solid var(--avail-bd);
         font-size: 14px;
         font-weight: 600;
-        color: light-dark(#10223a, #fff);
+        color: var(--avail-ink);
       }
       .avail .dot {
         flex: none;
@@ -315,7 +371,7 @@
           600 clamp(19px, 2vw, 23px) Outfit,
           sans-serif;
         margin: 14px 0 10px;
-        color: light-dark(#ffc9a0, #ffb27a);
+        color: var(--role);
       }
       .hero p.sub {
         font-size: 17px;
@@ -889,12 +945,12 @@
         padding: 4px 10px;
         border-radius: 999px;
         white-space: nowrap;
-        background: light-dark(#e3f2fb, #173552);
+        background: var(--badge-bg);
         color: var(--skyd);
       }
       .badge.wip {
-        background: light-dark(#fff0e4, #3a2512);
-        color: light-dark(#b9530a, #ffb27a);
+        background: var(--wip-bg);
+        color: var(--wip-ink);
       }
       .pj p {
         margin: 0;
@@ -1044,7 +1100,7 @@
         flex-wrap: wrap;
         padding: 16px 18px;
         border-radius: 12px;
-        background: light-dark(#1b3352, #dbe9f6);
+        background: var(--ci-bg);
         color: var(--bg);
         text-decoration: none;
       }
@@ -1112,6 +1168,15 @@
 
     <script>
       {
+        // Keep section jumps clear of the sticky nav, whatever its height
+        // (one row on desktop, two on phones, more if text wraps).
+        const nav = document.querySelector(".nav");
+        const setNavH = () =>
+          document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px");
+        setNavH();
+        if ("ResizeObserver" in window) new ResizeObserver(setNavH).observe(nav);
+        else addEventListener("resize", setNavH);
+
         // Theme toggle: follows the device setting until the visitor picks one.
         // Picking the same mode as the device clears the override again.
         const root = document.documentElement;
