@@ -3,6 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Apply a saved light/dark choice before the page paints (no flash).
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <title>Veron Luceriano — DevOps portfolio</title>
     <meta
       name="description"
@@ -10,7 +17,8 @@
     />
     <link rel="canonical" href="https://veronluceriano.dev/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#4fb3e8" />
+    <meta name="theme-color" content="#1b6aa5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f2a45" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://veronluceriano.dev/" />
     <meta property="og:title" content="Veron Luceriano — AWS & Azure DevOps Engineer" />
@@ -59,19 +67,20 @@
       /* VOICE: confident, practical engineer — clear, no fluff
    IDEA: the page behaves like a deployment pipeline: commit → plan → apply → running in the cloud
    PICTURE: a drawn pipeline flowing from a git commit into Azure and AWS cloud stacks
-   COLOUR+TYPE: sky #4fb3e8 field, ink #10223a, orange #ff7a1a accent; Outfit 600 titles, Inter body
-   LAYOUT: full-width sky band hero, then calm white sections: about, skills, experience, projects, contact */
+   COLOUR+TYPE: deep blue #1b6aa5 hero, sky #4fb3e8 accent, ink #10223a, orange #ff7a1a; Outfit 600 titles, Inter body
+   LAYOUT: full-width blue band hero, then calm off-white sections: about, skills, experience, projects, contact */
       :root {
         color-scheme: light dark;
-        --bg: light-dark(#ffffff, #0b1726);
+        --bg: light-dark(#f7fafc, #0b1726);
         --ink: light-dark(#10223a, #e8f1fa);
         --soft: light-dark(#4a5d75, #9fb4cb);
         --sky: #4fb3e8;
-        --skyd: light-dark(#2f8fc6, #3a9fd8);
+        --skyd: light-dark(#1b6aa5, #3a9fd8);
         --org: #ff7a1a;
         --line: light-dark(#dbe6f0, #1d3350);
-        --card: light-dark(#f4f9fd, #11223a);
-        --hero: light-dark(#4fb3e8, #0f2a45);
+        --card: light-dark(#eaf2f9, #11223a);
+        /* Deep blue keeps white hero text at 5.75:1 (WCAG AA); sky stays as an accent */
+        --hero: light-dark(#1b6aa5, #0f2a45);
       }
       :root[data-theme="light"] {
         color-scheme: light;
@@ -189,11 +198,42 @@
         font-size: 15px;
         color: #fff;
       }
+      .theme-btn {
+        display: inline-grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        cursor: pointer;
+      }
+      .theme-btn:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .theme-btn svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .theme-btn .sun,
+      .theme-btn[data-mode="dark"] .moon {
+        display: none;
+      }
+      .theme-btn[data-mode="dark"] .sun {
+        display: block;
+      }
       .nav .links a:hover {
         background: rgba(255, 255, 255, 0.16);
       }
       @media (max-width: 600px) {
         .nav .links {
+          order: 3;
           width: 100%;
           overflow-x: auto;
           flex-wrap: nowrap;
@@ -211,6 +251,17 @@
           ><a href="#experience">Experience</a><a href="#projects">Projects</a
           ><a href="#contact">Contact</a>
         </div>
+        <button class="theme-btn" id="theme" type="button" aria-label="Switch to dark theme">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+            />
+          </svg>
+        </button>
       </div>
     </nav>
 
@@ -264,15 +315,7 @@
           600 clamp(19px, 2vw, 23px) Outfit,
           sans-serif;
         margin: 14px 0 10px;
-        color: #10223a;
-      }
-      :root[data-theme="dark"] .hero .role {
-        color: #ffb27a;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) .hero .role {
-          color: #ffb27a;
-        }
+        color: light-dark(#ffc9a0, #ffb27a);
       }
       .hero p.sub {
         font-size: 17px;
@@ -326,11 +369,11 @@
       }
       /* Follow the page text colour so they show in light and dark mode */
       .pic .lbl {
-        fill: var(--ink);
+        fill: #fff;
       }
       .pic .wire {
-        stroke: var(--ink);
-        opacity: 0.3;
+        stroke: #fff;
+        opacity: 0.35;
       }
       .flow {
         stroke-dasharray: 6 8;
@@ -1069,6 +1112,36 @@
 
     <script>
       {
+        // Theme toggle: follows the device setting until the visitor picks one.
+        // Picking the same mode as the device clears the override again.
+        const root = document.documentElement;
+        const tb = document.getElementById("theme");
+        const sysDark = matchMedia("(prefers-color-scheme: dark)");
+        const mode = () => root.dataset.theme || (sysDark.matches ? "dark" : "light");
+        const paint = () => {
+          const m = mode();
+          tb.dataset.mode = m;
+          tb.setAttribute("aria-label", m === "dark" ? "Switch to light theme" : "Switch to dark theme");
+        };
+        tb.addEventListener("click", () => {
+          const next = mode() === "dark" ? "light" : "dark";
+          const system = sysDark.matches ? "dark" : "light";
+          try {
+            if (next === system) {
+              delete root.dataset.theme;
+              localStorage.removeItem("theme");
+            } else {
+              root.dataset.theme = next;
+              localStorage.setItem("theme", next);
+            }
+          } catch (e) {
+            root.dataset.theme = next;
+          }
+          paint();
+        });
+        sysDark.addEventListener("change", paint);
+        paint();
+
         // Project filter: show or hide the cards already in the page.
         const buttons = document.querySelectorAll(".filters button");
         const cards = document.querySelectorAll("#pgrid .pj");
