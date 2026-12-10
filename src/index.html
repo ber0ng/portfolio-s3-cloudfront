@@ -200,6 +200,35 @@
         font-size: clamp(40px, 5.4vw, 60px);
         color: #fff;
       }
+      .avail {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        padding: 6px 14px 6px 12px;
+        border-radius: 999px;
+        background: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1));
+        border: 1px solid light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.22));
+        font-size: 14px;
+        font-weight: 600;
+        color: light-dark(#10223a, #fff);
+      }
+      .avail .dot {
+        flex: none;
+      }
+      .avail .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #3ddc84;
+        box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.6);
+        animation: pulse 2s ease-out infinite;
+      }
+      @keyframes pulse {
+        to {
+          box-shadow: 0 0 0 8px rgba(61, 220, 132, 0);
+        }
+      }
       .hero .role {
         font:
           600 clamp(19px, 2vw, 23px) Outfit,
@@ -265,6 +294,14 @@
         width: 100%;
         height: 100%;
       }
+      /* Follow the page text colour so they show in light and dark mode */
+      .pic .lbl {
+        fill: var(--ink);
+      }
+      .pic .wire {
+        stroke: var(--ink);
+        opacity: 0.3;
+      }
       .flow {
         stroke-dasharray: 6 8;
         animation: flow 1.4s linear infinite;
@@ -286,10 +323,9 @@
     <header class="band hero" id="top">
       <div class="wrap">
         <div>
+          <div class="avail"><span class="dot"></span>Available for contract work</div>
           <h1>Hi, I'm Veron.</h1>
-          <div class="role">
-            AWS &amp; Azure DevOps Engineer · available for contract work
-          </div>
+          <div class="role">AWS &amp; Azure DevOps Engineer</div>
           <p class="sub">
             I design cloud infrastructure as code, automate it with CI/CD, and
             keep it running in production. AWS DevOps Engineer and Solutions
@@ -302,7 +338,9 @@
           </div>
           <div class="btns">
             <a class="btn pri" href="#contact">Hire me</a
-            ><a class="btn sec" href="#experience">View my CV</a>
+            ><a class="btn sec" href="/Luceriano-Veronica-Resume.pdf" download
+              >Download CV (PDF)</a
+            >
           </div>
         </div>
         <div
@@ -363,35 +401,35 @@
               <rect y="32" width="44" height="12" rx="3" fill="#ffb27a" />
             </g>
             <text
+              class="lbl"
               x="422"
               y="334"
               text-anchor="middle"
               font-family="Inter"
               font-size="13"
               font-weight="600"
-              fill="#10223a"
             >
               Azure
             </text>
             <text
+              class="lbl"
               x="478"
               y="334"
               text-anchor="middle"
               font-family="Inter"
               font-size="13"
               font-weight="600"
-              fill="#10223a"
             >
               AWS
             </text>
             <!-- connectors -->
             <path
-              d="M126 88H196M308 88H378M434 121V200M140 230H210M322 230H352"
+              class="wire"
+              d="M126 88H196M308 88H378M434 121V200M140 230H210M322 230H350V292H366"
               fill="none"
-              stroke="#10223a"
               stroke-width="4"
               stroke-linecap="round"
-              opacity=".25"
+              stroke-linejoin="round"
             />
             <path
               class="flow"
@@ -699,7 +737,12 @@
     <section class="band" id="experience">
       <div class="wrap">
         <h2>Experience</h2>
-        <p class="lede">My CV in brief, most recent first.</p>
+        <p class="lede">
+          My CV in brief, most recent first.
+          <a href="/Luceriano-Veronica-Resume.pdf" download
+            >Download the full CV (PDF)</a
+          >
+        </p>
         <ol class="tl" id="tl"></ol>
       </div>
     </section>
@@ -1055,6 +1098,7 @@
               "Managed 20–30 client Azure subscriptions and AWS workloads as part of an MSP team, including production incident response, RCA and remediation",
               "Wrote GitHub Actions workflows to provision and deploy across dev, staging and production",
               "Ran .NET Umbraco CMS apps on ECS Fargate with ECR and on Azure Container Apps with ACR",
+              "Set up and maintained the SQL databases behind them on Azure SQL and Amazon RDS, keeping them available and performing well",
               "Rolled out central monitoring with Azure Managed Grafana across client subscriptions using Azure Lighthouse, plus CloudWatch, Log Analytics and OpenSearch logging",
               "Secured VPC and VNet networks, IAM and RBAC, and secrets in Key Vault and Secrets Manager",
               "Set up Cloudflare DNS, WAF and CDN, and Entra ID SSO with GDAP cross-tenant access",
@@ -1076,11 +1120,11 @@
           {
             when: "May 2022 – May 2024",
             title: "Cloud Engineer",
-            co: "Accenture Inc.",
+            co: "Accenture Inc. · Software Developer → Technical Architect → Cloud Engineer",
             pts: [
-              "Built Amazon Connect and Amazon Lex contact-centre features with Lambda, API Gateway and the Serverless Framework in Node.js and TypeScript",
+              "As software developer, built Amazon Connect and Amazon Lex contact-centre features with Lambda, API Gateway and the Serverless Framework in Node.js and TypeScript",
               "As technical architect, designed integration and security architectures, wrote blueprint and architecture documents, and worked with vendors and third-party teams",
-              "Found and fixed production issues quickly through log analysis to keep downtime low",
+              "As cloud engineer, found and fixed production issues quickly through log analysis to keep downtime low, and kept the backend architecture documentation up to date",
             ],
           },
           {
